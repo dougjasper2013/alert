@@ -182,3 +182,9 @@
     border-right-color: var(--border);
   }
 }
+
+.container {
+  padding: 2em;
+  border-radius: 8px;
+  border: 2px solid #C1C1C1;
+}

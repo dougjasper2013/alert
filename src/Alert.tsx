@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import styles from './Alert.module.css';
 
 type Props = {
   type?: string;
@@ -27,24 +28,25 @@ export function Alert({
     }
   }
   return (
-    <div>
-      <div>
+    <div className={`${styles.container} ${styles[type]}`}>
+      <div className={styles.header}>
         <span
           role="img"
           aria-label={type === "warning" ? "Warning" : "Information"}
+          className={styles.headerIcon}
         >
           {type === "warning" ? "⚠" : "ℹ️"}
         </span>
-        <span>{heading}</span>
+        <span className={styles.headerText}>{heading}</span>
         {closable && (
           <button aria-label="Close" onClick={handleCloseClick}>
-            <span role="img" aria-label="Close">
+            <span role="img" aria-label="Close" className={styles.closeButton}>
               ❌
             </span>
           </button>
         )}
       </div>
-      <div>{children}</div>
+      <div className={styles.content}>{children}</div>
     </div>
   );
 }
